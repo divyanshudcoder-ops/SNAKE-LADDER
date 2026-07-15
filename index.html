@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serpentine &amp; Stair — Snake and Ladder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="table-surface">
+
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="eyebrow">Est. Board No. 42</span>
+      <h1>Serpentine &amp; Stair</h1>
+      <p class="subtitle">A game of fortune, folly, and ninety-nine squares</p>
+    </div>
+    <div class="masthead-right">
+      <button id="newGameBtn" class="ghost-btn">New Game</button>
+      <button id="rulesBtn" class="ghost-btn">Rules</button>
+    </div>
+  </header>
+
+  <main class="game-layout">
+
+    <section class="board-wrap">
+      <div id="board" class="board" aria-label="Game board, 100 squares"></div>
+      <svg id="connectors" class="connectors" preserveAspectRatio="none"></svg>
+    </section>
+
+    <aside class="side-panel">
+
+      <div id="setupPanel" class="panel setup-panel">
+        <h2>Gather Players</h2>
+        <p class="panel-hint">2 to 4 travellers may take the board.</p>
+        <div id="playerSetupRows" class="player-setup-rows"></div>
+        <div class="setup-actions">
+          <button id="addPlayerBtn" class="ghost-btn small">+ Add Player</button>
+        </div>
+        <button id="startGameBtn" class="primary-btn">Begin the Climb</button>
+      </div>
+
+      <div id="playPanel" class="panel play-panel hidden">
+        <h2 id="turnHeading">Turn</h2>
+
+        <div id="playerList" class="player-list"></div>
+
+        <div class="dice-area">
+          <div id="dice" class="dice" aria-live="polite">
+            <span id="diceFace">?</span>
+          </div>
+          <button id="rollBtn" class="primary-btn">Roll the Die</button>
+        </div>
+
+        <div id="logFeed" class="log-feed" aria-live="polite"></div>
+      </div>
+
+      <div id="winPanel" class="panel win-panel hidden">
+        <h2 id="winHeading">Victory!</h2>
+        <p id="winMessage"></p>
+        <button id="playAgainBtn" class="primary-btn">Play Again</button>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer class="colophon">
+    <span>9 ladders raise the lucky · 10 snakes humble the proud</span>
+  </footer>
+</div>
+
+<div id="rulesModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>How to Play</h2>
+    <ul>
+      <li>Players take turns rolling the die and moving that many squares along the numbered path, starting from square 1.</li>
+      <li>Land at the foot of a ladder and climb straight up to its head.</li>
+      <li>Land on a snake's head and slide down to its tail.</li>
+      <li>The first player to land exactly on square 100 wins. An overshoot forfeits the move.</li>
+    </ul>
+    <button id="closeRulesBtn" class="primary-btn">Got it</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
